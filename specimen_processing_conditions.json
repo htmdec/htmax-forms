@@ -37,6 +37,14 @@
             "grid_columns": 3
           },
           "propertyOrder": 4
+        },
+        "neckWidth": {
+          "type": ["number", "null"],
+          "title": "Neck width (mm, dogbones only)",
+          "options": {
+            "grid_columns": 3
+          },
+          "propertyOrder": 5
         }
       }
     },
@@ -395,7 +403,7 @@
           "options": {
             "grid_columns": 12
           },
-          "propertyOrder": 5
+          "propertyOrder": 9
         },
         "afterSintering": {
           "allOf": [
@@ -403,7 +411,7 @@
               "$ref": "#/definitions/measurement"
             }
           ],
-          "propertyOrder": 6,
+          "propertyOrder": 10,
           "options": {
             "grid_columns": 12
           },
@@ -417,7 +425,7 @@
               "propertyOrder": 5
             },
             "ssdMass": {
-              "type": "number",
+              "type": ["number", "null"],
               "title": "Saturated Surface Dry mass (g)",
               "options": {
                 "grid_columns": 3
@@ -516,6 +524,38 @@
               "propertyOrder": 4
             }
           },
+          "propertyOrder": 11
+        },
+        "debindTemp": {
+          "type": ["number", "null"],
+          "title": "Debinding temperature (°C)",
+          "options": {
+            "grid_columns": 3
+          },
+          "propertyOrder": 5
+        },
+        "debindTime": {
+          "type": ["number", "null"],
+          "title": "Debinding hold time (h)",
+          "options": {
+            "grid_columns": 3
+          },
+          "propertyOrder": 6
+        },
+        "heatingRate": {
+          "type": ["number", "null"],
+          "title": "Heating rate to max temperature (°C/min)",
+          "options": {
+            "grid_columns": 3
+          },
+          "propertyOrder": 7
+        },
+        "coolingRate": {
+          "type": ["number", "null"],
+          "title": "Controlled cooling rate (°C/min)",
+          "options": {
+            "grid_columns": 3
+          },
           "propertyOrder": 8
         }
       },
@@ -536,28 +576,57 @@
           "title": "Printing Date"
         },
         "speed": {
-          "type": "number",
+          "type": ["number", "null"],
           "options": {
             "grid_columns": 4
           },
           "propertyOrder": 2,
-          "title": "Printing Speed (unit goes here!)"
+          "title": "Printing speed (mm/s)"
         },
         "nozzleDiameter": {
-          "type": "number",
+          "type": ["number", "null"],
           "options": {
             "grid_columns": 4,
             "grid_break": true
           },
           "propertyOrder": 3,
-          "title": "Nozzle diameter (unit goes here!)"
+          "title": "Nozzle diameter (mm)"
         },
         "file": {
           "$ref": "#/definitions/fileUpload",
-          "propertyOrder": 4,
+          "propertyOrder": 6,
           "options": {
             "grid_columns": 12
           }
+        },
+        "layers": {
+          "type": ["integer", "null"],
+          "title": "Number of layers",
+          "options": {
+            "grid_columns": 4
+          },
+          "propertyOrder": 4
+        },
+        "pattern": {
+          "type": "string",
+          "title": "Print pattern",
+          "enum": [
+            "",
+            "crosshatch",
+            "parallel",
+            "other"
+          ],
+          "options": {
+            "grid_columns": 4,
+            "grid_break": true,
+            "enum_titles": [
+              "",
+              "Crosshatch (layers alternate X/Y)",
+              "Parallel (all layers one direction)",
+              "Other (describe in notes)"
+            ]
+          },
+          "propertyOrder": 5
         }
       },
       "options": {
@@ -625,6 +694,68 @@
       "options": {
         "hidden": true
       }
+    },
+    "machining": {
+      "type": "object",
+      "format": "grid-strict",
+      "title": "Machining (if cut from a larger print)",
+      "options": {
+        "grid_columns": 12,
+        "collapsed": true
+      },
+      "propertyOrder": 6,
+      "properties": {
+        "method": {
+          "type": "string",
+          "title": "Method",
+          "enum": [
+            "",
+            "micro-CNC",
+            "laser cutting",
+            "other"
+          ],
+          "options": {
+            "grid_columns": 4
+          },
+          "propertyOrder": 1
+        },
+        "stage": {
+          "type": "string",
+          "title": "Stage",
+          "enum": [
+            "",
+            "green",
+            "sintered"
+          ],
+          "options": {
+            "grid_columns": 4,
+            "enum_titles": [
+              "",
+              "Green (before sintering)",
+              "Sintered (after sintering)"
+            ]
+          },
+          "propertyOrder": 2
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "title": "Machining date",
+          "options": {
+            "grid_columns": 4
+          },
+          "propertyOrder": 3
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "format": "textarea",
+      "title": "Notes",
+      "options": {
+        "grid_columns": 12
+      },
+      "propertyOrder": 7
     }
   },
   "title": "HTMAX Printing and Sintering Conditions",
